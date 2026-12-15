@@ -167,3 +167,188 @@
   .weekly-actions{width:100%}
   .weekly-actions .btn{flex:1}
 }
+
+/* ==========================================================================
+   Modernus dizainas (2026-12): šviežesnė tipografija, minkštesni paviršiai,
+   „bento“ korteles, stiklinė navigacija ir aiškesnė hierarchija.
+   Tik vizualinis sluoksnis – visi ID ir JS naudojamos klasės nepakeistos.
+   ========================================================================== */
+:root{
+  --ink:#10231d;--muted:#647069;--line:#e6e9e2;--cream:#f6f4ee;--card:#fff;
+  --green:#17614a;--green-2:#2f8a63;--mint:#e7f3ea;--lime:#d7f06b;
+  --orange:#f08a3c;--peach:#fff1e3;--red:#c4534d;
+  --radius:24px;--radius-sm:16px;
+  --shadow:0 1px 2px rgba(16,35,29,.04),0 8px 24px -8px rgba(16,35,29,.10);
+  --shadow-lg:0 2px 4px rgba(16,35,29,.04),0 24px 48px -16px rgba(16,35,29,.22);
+  --display:'Bricolage Grotesque','Plus Jakarta Sans',Inter,system-ui,sans-serif;
+}
+body{
+  font-family:'Plus Jakarta Sans',Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:
+    radial-gradient(1200px 600px at 85% -10%,#e3f1e4 0,transparent 60%),
+    radial-gradient(900px 500px at -10% 30%,#fbeedd 0,transparent 55%),
+    var(--cream);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:var(--lime);color:var(--ink)}
+h1,h2,h3,.logo,.history-brand,.recipetitle,.stat strong,.macro,.fortnight-metric strong{font-family:var(--display)}
+
+/* Viršus */
+.layout{padding-top:24px}
+.top{margin-bottom:18px}
+.logo{font-size:22px;font-weight:700;letter-spacing:-.04em}
+.logomark{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--green-2),var(--green));box-shadow:0 6px 16px -6px #17614a99,inset 0 1px 0 #ffffff40}
+.topnote{background:#ffffffb3;border:1px solid var(--line);padding:6px 12px;border-radius:999px;backdrop-filter:blur(8px)}
+
+/* Hero */
+.hero{
+  border-radius:32px;padding:52px 52px 40px;isolation:isolate;
+  background:
+    radial-gradient(600px 320px at 92% 8%,#3fae7a66 0,transparent 60%),
+    radial-gradient(520px 300px at 70% 120%,#f08a3c55 0,transparent 60%),
+    linear-gradient(140deg,#0f3b2e 0%,#124a39 55%,#0d3328 100%);
+  box-shadow:var(--shadow-lg);
+}
+.hero:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.35;
+  background-image:radial-gradient(#ffffff26 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(110deg,transparent 35%,#000 100%);mask-image:linear-gradient(110deg,transparent 35%,#000 100%)}
+.hero:after{content:'';right:-60px;top:-60px;width:340px;height:340px;border-radius:50%;font-size:0;opacity:1;
+  background:conic-gradient(from 200deg,#d7f06b,#3fae7a,#f08a3c,#d7f06b);filter:blur(70px);opacity:.28;z-index:-1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff26;padding:6px 12px;border-radius:999px;color:#d7f06b;letter-spacing:.14em}
+.eyebrow:before{content:'';width:7px;height:7px;border-radius:50%;background:#d7f06b;box-shadow:0 0 0 4px #d7f06b33}
+.hero h1{font-weight:700;font-size:clamp(36px,5.2vw,66px);letter-spacing:-.045em;line-height:1.02;margin:20px 0 16px}
+.hero p{font-size:16px;line-height:1.65;color:#cfe2d6}
+.chips{margin-top:30px;gap:10px}
+.chip{background:#ffffff12;border:1px solid #ffffff24;padding:10px 15px;font-weight:600;backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+.chip:hover{background:#ffffff22;transform:translateY(-1px)}
+.chip b{color:#d7f06b;font-weight:800}
+
+/* Navigacija – stiklinė segmentų juosta */
+.nav{top:10px;margin:22px 0 0;padding:6px;gap:4px;border-radius:18px;background:#ffffffbf;border:1px solid #ffffffcc;box-shadow:var(--shadow);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:1;text-align:center;border:0;background:transparent;border-radius:13px;padding:10px 14px;color:var(--muted);font-weight:650;transition:background .2s,color .2s}
+.nav a:hover{background:var(--mint);color:var(--green)}
+.nav a.is-active{background:var(--ink);color:#fff;box-shadow:0 6px 14px -6px #10231d88}
+
+/* Sekcijos */
+section{margin-top:56px;scroll-margin-top:90px}
+.section-heading{margin-bottom:22px}
+.section-heading h2{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.04em;line-height:1.1}
+.sub{font-size:13.5px;line-height:1.55;margin-top:6px}
+.pillgreen{background:var(--mint);color:var(--green);border:1px solid #cfe6d5;padding:5px 11px;font-weight:700;white-space:nowrap}
+
+/* Kortelės */
+.card{border-radius:var(--radius);border-color:#ebede7;box-shadow:var(--shadow)}
+.summary-row{gap:14px;margin-top:0}
+.stat{position:relative;overflow:hidden;border-radius:20px;padding:20px 22px;border-color:#ebede7;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.stat:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--green-2)}
+.stat:nth-child(2):before{background:var(--orange)}
+.stat:nth-child(3):before{background:#e3b23c}
+.stat:nth-child(4):before{background:#7aa6d8}
+.stat .label{font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px}
+.stat strong{font-size:30px;font-weight:700;letter-spacing:-.04em;margin-top:4px}
+
+/* Savaitės kalendorius */
+.calendar{padding:8px 22px 10px;margin-top:14px}
+.dayline{padding:14px 4px;border-bottom-color:#f0f2ed}
+.dayhead strong{font-family:var(--display);font-size:15px;font-weight:700}
+.meallink{border-radius:15px;background:#f8f9f5;border-color:#eef0ea;transition:transform .18s,background .18s,border-color .18s,box-shadow .18s}
+.meallink:hover{transform:translateY(-1px);background:#fff;border-color:#bfe0c9;box-shadow:var(--shadow)}
+.meallink .circle{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#fff6d9,#ffe7bf)}
+.dayline .meallink:nth-child(3) .circle{background:linear-gradient(135deg,#e4ecff,#d4e0fb)}
+.macro{font-family:var(--display);font-weight:700}
+
+/* Pastabos */
+.alert{border:0;border-radius:18px;background:linear-gradient(0deg,#fff6ea,#fff6ea);box-shadow:inset 0 0 0 1px #f6dfc2;padding:16px 20px 16px 52px;position:relative;line-height:1.6}
+.alert:before{content:'!';position:absolute;left:18px;top:16px;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.tooltip{border-radius:16px;background:#ffffffa6;border:1px dashed #d9dccf;color:#56635c}
+
+/* Receptai */
+.recipes{gap:22px}
+.recipe{transition:transform .25s,box-shadow .25s}
+.recipe:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.recipephoto{height:250px;background:linear-gradient(135deg,#9cc6a6 0%,#3c7a5e 60%,#1d4c3b 100%)}
+.recipephoto:after{content:'';position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,#0a1f1855);pointer-events:none}
+.recipephoto img{transition:transform .6s ease}
+.recipe:hover .recipephoto img{transform:scale(1.04)}
+.recipephoto .photoBadge{background:#ffffffe6;backdrop-filter:blur(6px);color:var(--ink);text-transform:uppercase;letter-spacing:.1em;font-size:10px;padding:6px 12px}
+.recipebody{padding:26px}
+.recipetitle{font-size:25px;font-weight:700;letter-spacing:-.035em}
+.badge{border-radius:999px;padding:5px 11px;font-weight:700}
+.nutrition{gap:8px}
+.nutrition div{border-radius:14px;background:#f5f7f2;padding:12px 6px}
+.nutrition div:first-child{background:var(--ink);color:#fff}
+.nutrition div:first-child small{color:#b9cbc1}
+.nutrition b{font-family:var(--display);font-size:19px}
+.recipe h4{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:22px}
+.ingredients li{border-bottom-style:solid;border-bottom-color:#f0f2ed;padding:7px 0;font-size:13px}
+.recipe-steps{margin-top:18px;border-top:1px solid #f0f2ed;padding-top:4px}
+.recipe-steps summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:12px 0;font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--muted)}
+.recipe-steps summary::-webkit-details-marker{display:none}
+.recipe-steps summary:after{content:'+';width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-size:16px;transition:transform .2s}
+.recipe-steps[open] summary:after{transform:rotate(45deg)}
+.recipe-steps summary:hover{color:var(--green)}
+.steps{counter-reset:step;list-style:none;padding-left:0}
+.steps li{counter-increment:step;position:relative;padding-left:38px;margin-bottom:12px;line-height:1.6}
+.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:9px;background:var(--mint);color:var(--green);font-weight:800;font-size:12px;display:grid;place-items:center}
+
+/* Gaminimas ir logistika */
+.plan2,.logistics{gap:16px}
+.cook{padding:26px}
+.cook h3{font-size:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cook .timeline{list-style:none;padding-left:0;margin-top:16px;position:relative}
+.cook .timeline li{position:relative;padding-left:24px;margin:9px 0}
+.cook .timeline li:before{content:'';position:absolute;left:4px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--green-2);box-shadow:0 0 0 4px var(--mint)}
+.logistic{padding:24px;transition:transform .2s}
+.logistic:hover{transform:translateY(-2px)}
+.num{width:34px;height:34px;border-radius:12px;background:var(--ink);color:var(--lime);font-family:var(--display)}
+.altshops{padding:24px 26px}
+
+/* Pirkiniai */
+.btn{border-radius:12px;padding:12px 18px;font-weight:700;background:var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{filter:none;transform:translateY(-1px);box-shadow:0 8px 18px -8px #10231d88}
+.btn.ghost{border-color:#d6ddd3;color:var(--ink)}
+.fortnight-metric{border-radius:20px;padding:20px 22px;border-color:#ebede7;box-shadow:var(--shadow)}
+.fortnight-metric small{text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;font-weight:600}
+.fortnight-metric strong{font-size:26px;font-weight:700;margin:4px 0 2px}
+.fortnight-metric:last-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fortnight-metric:last-child small,.fortnight-metric:last-child span{color:#b9cbc1}
+.fortnight-metric:last-child strong{color:var(--lime)}
+.fortnight-group{padding:24px 26px}
+.fortnight-group h3{font-size:21px;font-weight:700}
+.fortnight-table th{text-transform:uppercase;letter-spacing:.08em;font-size:10px;font-weight:700}
+.fortnight-table tbody tr{transition:background .15s}
+.fortnight-table tbody tr:hover{background:#f8faf6}
+.fortnight-table input{width:20px;height:20px;border-radius:6px}
+.fortnight-pill{border-radius:999px;padding:3px 9px}
+.fortnight-notice{border:0;border-radius:18px;background:#fff6ea;box-shadow:inset 0 0 0 1px #f6dfc2}
+.fortnight-summary{border-radius:16px}
+.fortnight-fallback{border-radius:10px}
+
+/* Šoninė savaičių juosta */
+.history-brand{font-weight:700;color:var(--ink)}
+.history-brand:first-letter{color:var(--green-2)}
+.history-sidebar h2{font-weight:700}
+.history-card{border-radius:20px;border-color:#ebede7;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s}
+.history-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.history-card[aria-current="page"]{border:2px solid var(--green-2);background:#fff;box-shadow:0 0 0 4px #2f8a6322,var(--shadow)}
+.history-card img{height:96px;background:linear-gradient(135deg,#9cc6a6,#3c7a5e)}
+.selected-week{border-radius:18px;background:#ffffffb3;border:1px solid #d6e8da;backdrop-filter:blur(8px);padding:14px 18px;box-shadow:var(--shadow)}
+.note-footer{margin-top:56px;border-top:1px solid #e3e6de;color:#6b766f}
+
+@media(max-width:670px){
+  .hero{padding:32px 24px 28px;border-radius:26px}
+  .hero h1{font-size:38px}
+  .nav{top:6px;border-radius:15px}
+  .nav a{flex:none}
+  section{margin-top:42px}
+  .recipebody{padding:20px}
+  .stat strong{font-size:24px}
+  .alert{padding-left:46px}
+  .alert:before{left:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+@media print{body{background:#fff}.hero:before,.hero:after{display:none}.recipe-steps{display:block}.recipe-steps summary:after{display:none}}

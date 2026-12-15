@@ -59,7 +59,7 @@ function render() {
   }).join('');
   document.getElementById('recipes').innerHTML=rlist.map(r=>{
     const m=macros[r.id];
-    return `<article class="card recipe" id="${safe(r.id)}"><div class="recipephoto"><img loading="lazy" src="${safe(safeUrl(r.photo))}" alt="Iliustracinė ${safe(r.title.toLowerCase())} nuotrauka" onerror="this.style.display='none'"><span class="photoBadge">${safe(r.slot)}</span></div><div class="recipebody"><h3 class="recipetitle">${safe(r.title)}</h3><p class="recipesub">${safe(r.subtitle)}</p><div class="badges"><span class="badge">${servingCount[r.id]} porcijos per savaitę</span><span class="badge">~${r.mins} min.</span><span class="badge alt">${safe(r.tag||'')}</span></div><div class="nutrition">${[['Kalorijos',m.kcal],['Baltymai',m.protein+' g'],['Angliav.',m.carbs+' g'],['Riebalai',m.fat+' g']].map(x=>`<div><b>${safe(x[1])}</b><small>${safe(x[0])}</small></div>`).join('')}</div><h4>Produktai vienai porcijai</h4><ul class="ingredients">${Object.entries(r.ingredients).map(([id,grams])=>`<li><span>${safe(input.ingredientLabels[id]||id)}</span><span>${num(grams)} g</span></li>`).join('')}</ul><h4>Kaip pagaminti</h4><ol class="steps">${r.steps.map(step=>`<li>${safe(step)}</li>`).join('')}</ol><div class="photo-credit">Patiekimo nuotrauka: <a href="${safe(safeUrl(r.image_link||r.photo))}" target="_blank" rel="noopener noreferrer">${safe(r.credit||'Iliustracinė nuotrauka')}</a>. Tai ne šio recepto iškepto maisto nuotrauka.</div></div></article>`;
+    return `<article class="card recipe" id="${safe(r.id)}"><div class="recipephoto"><img loading="lazy" src="${safe(safeUrl(r.photo))}" alt="Iliustracinė ${safe(r.title.toLowerCase())} nuotrauka" onerror="this.style.display='none'"><span class="photoBadge">${safe(r.slot)}</span></div><div class="recipebody"><h3 class="recipetitle">${safe(r.title)}</h3><p class="recipesub">${safe(r.subtitle)}</p><div class="badges"><span class="badge">${servingCount[r.id]} porcijos per savaitę</span><span class="badge">~${r.mins} min.</span><span class="badge alt">${safe(r.tag||'')}</span></div><div class="nutrition">${[['Kalorijos',m.kcal],['Baltymai',m.protein+' g'],['Angliav.',m.carbs+' g'],['Riebalai',m.fat+' g']].map(x=>`<div><b>${safe(x[1])}</b><small>${safe(x[0])}</small></div>`).join('')}</div><h4>Produktai vienai porcijai</h4><ul class="ingredients">${Object.entries(r.ingredients).map(([id,grams])=>`<li><span>${safe(input.ingredientLabels[id]||id)}</span><span>${num(grams)} g</span></li>`).join('')}</ul><details class="recipe-steps"><summary>Kaip pagaminti</summary><ol class="steps">${r.steps.map(step=>`<li>${safe(step)}</li>`).join('')}</ol></details><div class="photo-credit">Patiekimo nuotrauka: <a href="${safe(safeUrl(r.image_link||r.photo))}" target="_blank" rel="noopener noreferrer">${safe(r.credit||'Iliustracinė nuotrauka')}</a>. Tai ne šio recepto iškepto maisto nuotrauka.</div></div></article>`;
   }).join('');
   document.getElementById('cook-sessions').innerHTML=input.sessions.map(session=>`<article class="card cook"><h3>${safe(session.title)} <span class="pillgreen">${safe(session.subtitle)}</span></h3><p>${safe(session.summary)}</p><ol class="timeline">${session.steps.map(step=>`<li>${safe(step)}</li>`).join('')}</ol><p>${safe(session.duration||'')}</p></article>`).join('');
   document.getElementById('logistics').innerHTML=[
@@ -182,3 +182,14 @@ loadJson('./data/menu.json')
    if(target)target.innerHTML=`<div style="padding:24px"><strong>Nepavyko atidaryti meniu.</strong><p>${safe(error.message)}</p><p>Šią versiją atidaryk per GitHub Pages (arba vietinį HTTP serverį), ne tiesiogiai per <code>file://</code>.</p></div>`;
    console.error(error);
  });
+
+// Navigacijos juostoje paryškinama šiuo metu matoma sekcija.
+if(typeof IntersectionObserver==='function'&&typeof document.querySelectorAll==='function'){
+  const navLinks=[...document.querySelectorAll('.nav a[href^="#"]')];
+  const markActive=id=>navLinks.forEach(a=>a.classList.toggle('is-active',a.getAttribute('href')==='#'+id));
+  const spy=new IntersectionObserver(entries=>{
+    const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];
+    if(visible)markActive(visible.target.id);
+  },{rootMargin:'-90px 0px -60% 0px'});
+  navLinks.forEach(a=>{const s=document.getElementById(a.getAttribute('href').slice(1));if(s)spy.observe(s);});
+}
