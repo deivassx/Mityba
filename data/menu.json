@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "Sotus planas",
-    "weekStart": "2026-11-23",
+    "weekStart": "2026-12-14",
     "generatedAt": "2026-11-06T08:01:35.644Z",
     "status": "Meniu pagal leidžiamų ūkių ir Farmlio produktų nuorodas – kainos nepatvirtintos",
     "kcalLimit": 2100,
@@ -14,25 +14,26 @@
     "isExample": false,
     "purchaseReady": false,
     "unresolvedIngredientIds": [
-      "pork_tenderloin",
-      "salmon",
-      "tomato",
-      "feta",
-      "lamb"
+      "turkey",
+      "onion",
+      "cabbage",
+      "sauerkraut",
+      "chicken",
+      "salmon"
     ],
     "shoppingTotalEstimateEur": null,
     "instructionsFollowIngredients": true,
     "sourcingPriority": {
       "priorities": [
         {
-          "group": "kiauliena",
-          "ingredientId": "pork_tenderloin",
+          "group": "kalakutiena",
+          "ingredientId": "turkey",
           "sourceTier": 0
         },
         {
-          "group": "eriena",
-          "ingredientId": "lamb",
-          "sourceTier": 4
+          "group": "vistiena",
+          "ingredientId": "chicken",
+          "sourceTier": 0
         },
         {
           "group": "samas",
@@ -45,8 +46,8 @@
           "sourceTier": 0
         }
       ],
-      "withProductLinks": 2,
-      "directFarmerCount": 1,
+      "withProductLinks": 1,
+      "directFarmerCount": 0,
       "farmViaResellerCount": 0,
       "farmlioExactCount": 1,
       "disclaimer": "Prioritetas pagal konkrečių produktų nuorodas; kainos, likučiai ir pristatymas nepatvirtinti."
@@ -261,129 +262,127 @@
   },
   "recipes": [
     {
-      "id": "kiauliena",
+      "id": "kalakutiena_keptuve",
       "slot": "PIETŪS",
-      "title": "Kiaulienos išpjova su paprika ir batatais",
+      "title": "Kalakutiena su batatais, paprika ir svogūnais",
       "subtitle": "Tik nurodyti ingredientai · vienos skardos gaminimas",
       "mins": 55,
       "photo": "https://gimmedelicious.com/wp-content/uploads/2020/02/Healthy-Sheet-Pan-Chicken-Sweet-Potato-and-Broccoli-20.jpg",
-      "credit": "Iliustracinė nuotrauka, nėra tikslus patiekalo vaizdas",
+      "credit": "Gimme Delicious / paukštienos patiekimo iliustracija (recepto varianto iliustracija)",
       "image_link": "https://gimmedelicious.com/wp-content/uploads/2020/02/Healthy-Sheet-Pan-Chicken-Sweet-Potato-and-Broccoli-20.jpg",
       "ingredients": {
-        "pork_tenderloin": 305,
-        "sweetpotato": 180,
-        "pepper": 210,
-        "carrot": 180,
-        "mushroom": 150,
+        "turkey": 300,
+        "sweetpotato": 170,
+        "pepper": 180,
+        "onion": 75,
+        "mushroom": 140,
+        "carrot": 100,
         "yogurt": 180,
-        "oil": 12
+        "oil": 10
       },
       "steps": [
-        "Vienai porcijai pasiruošk: 305 g kiaulienos išpjovos, 180 g saldžiųjų bulvių, 210 g paprikų, 180 g morkų, 150 g pievagrybių, 180 g graikiško jogurto, 12 g alyvuogių aliejaus. Gaminant 3–4 porcijas, kiekvieną kiekį padaugink iš porcijų skaičiaus. Jokių papildomų maisto produktų nenaudok.",
-        "Įkaitink orkaitę iki 200 °C. 180 g saldžiųjų bulvių supjaustyk kubeliais (iki 1,5 cm), 180 g morkų supjaustyk plonais griežinėliais ir paskleisk vienu sluoksniu ant vienos didelės skardos. 12 g alyvuogių aliejaus tolygiai paskirstyk ant kepamų daržovių. Kepk 15–20 min., kad pradėtų minkštėti.",
-        "Paruošk minkštesnes daržoves: 210 g paprikų supjaustyk juostelėmis, 150 g pievagrybių supjaustyk puselėmis. Sudėk jas prie apkeptų daržovių vienu sluoksniu. Dabar pridėk pagrindinį ingredientą ir kepk kartu.",
-        "305 g kiaulienos išpjovos supjaustyk 2–3 cm medalionais, dėk laisvoje skardos dalyje ir kepk apie 15–22 min. iki bent 63 °C viduje. Palik 3 min. pailsėti.",
+        "Vienai porcijai pasiruošk: 300 g kalakutienos filė, 170 g saldžiųjų bulvių, 180 g paprikų, 75 g svogūnų, 140 g pievagrybių, 100 g morkų, 180 g graikiško jogurto, 10 g alyvuogių aliejaus. Gaminant 3–4 porcijas, kiekvieną kiekį padaugink iš porcijų skaičiaus. Jokių papildomų maisto produktų nenaudok.",
+        "Įkaitink orkaitę iki 200 °C. 170 g saldžiųjų bulvių supjaustyk kubeliais (iki 1,5 cm), 100 g morkų supjaustyk plonais griežinėliais ir paskleisk vienu sluoksniu ant vienos didelės skardos. 10 g alyvuogių aliejaus tolygiai paskirstyk ant kepamų daržovių. Kepk 15–20 min., kad pradėtų minkštėti.",
+        "Paruošk minkštesnes daržoves: 180 g paprikų supjaustyk juostelėmis, 140 g pievagrybių supjaustyk puselėmis, 75 g svogūnų supjaustyk pusžiedžiais. Sudėk jas prie apkeptų daržovių vienu sluoksniu. Dabar pridėk pagrindinį ingredientą ir kepk kartu.",
+        "300 g kalakutienos filė supjaustyk 2–3 cm gabaliukais. Sudėk į laisvą tos pačios skardos dalį ir kepk apie 18–25 min., kol viduje bus bent 74 °C.",
         "Patiekiant, atskirai ir be kaitinimo pridėk 180 g graikiško jogurto. Jogurtą naudok kaip vieno ingrediento padažą.",
         "Jei 3–4 porcijų produktai netelpa vienu sluoksniu, kepk keliais etapais ta pačia skarda. Gatavą maistą per 2 val. atvėsink, tolesnių dienų porcijas užšaldyk ir atitirpink šaldytuve."
       ],
-      "tag": "Naujas patiekalas",
+      "tag": "Orkaitės patiekalas",
       "method": "one_sheet_pan",
       "cookware": "Viena orkaitės skarda, kepimo popierius, termometras",
       "instructionsFollowIngredients": true
     },
     {
-      "id": "lasisa",
+      "id": "samas_kopustai",
       "slot": "VAKARIENĖ",
-      "title": "Lašiša su pomidorais ir feta",
+      "title": "Šamas su kopūstais ir raugintomis daržovėmis",
       "subtitle": "Tik nurodyti ingredientai · vienos skardos gaminimas",
       "mins": 55,
       "photo": "https://res.cloudinary.com/solin-fitness/image/upload/c_scale%2Cw_500%2Cq_auto%2Cf_auto/single-meal-images/tdngx9eqwvvoqopqyxmh",
-      "credit": "Iliustracinė nuotrauka, nėra tikslus patiekalo vaizdas",
+      "credit": "Solin Fitness / iliustracinė nuotrauka",
       "image_link": "https://res.cloudinary.com/solin-fitness/image/upload/c_scale%2Cw_500%2Cq_auto%2Cf_auto/single-meal-images/tdngx9eqwvvoqopqyxmh",
       "ingredients": {
-        "salmon": 270,
-        "tomato": 190,
-        "pepper": 190,
-        "mushroom": 140,
-        "carrot": 110,
-        "feta": 55,
-        "cottage": 175,
-        "oil": 7
+        "catfish": 320,
+        "cabbage": 230,
+        "pepper": 145,
+        "carrot": 90,
+        "sauerkraut": 90,
+        "cottage": 210,
+        "oil": 12,
+        "walnut": 18
       },
       "steps": [
-        "Vienai porcijai pasiruošk: 270 g lašišos filė, 190 g pomidorų, 190 g paprikų, 140 g pievagrybių, 110 g morkų, 55 g fetos, 175 g grūdėtos varškės, 7 g alyvuogių aliejaus. Gaminant 3–4 porcijas, kiekvieną kiekį padaugink iš porcijų skaičiaus. Jokių papildomų maisto produktų nenaudok.",
-        "Įkaitink orkaitę iki 200 °C. 110 g morkų supjaustyk plonais griežinėliais ir paskleisk vienu sluoksniu ant vienos didelės skardos. 7 g alyvuogių aliejaus tolygiai paskirstyk ant kepamų daržovių. Kepk 15–20 min., kad pradėtų minkštėti.",
-        "Paruošk minkštesnes daržoves: 190 g paprikų supjaustyk juostelėmis, 140 g pievagrybių supjaustyk puselėmis, 190 g pomidorų supjaustyk skiltelėmis. Sudėk jas prie apkeptų daržovių vienu sluoksniu. Dabar pridėk pagrindinį ingredientą ir kepk kartu.",
-        "270 g lašišos filė į laisvą tos pačios skardos dalį dėk tik paskutinėms maždaug 12–20 min. Kepk iki 63 °C filė centre.",
-        "Išėmus skardą iš orkaitės ant patiekalo užtrupink 55 g fetos; fetos papildomai nekepti nereikia.",
-        "Patiekiant, atskirai ir be kaitinimo pridėk 175 g grūdėtos varškės.",
-        "Jei 3–4 porcijų produktai netelpa vienu sluoksniu, kepk keliais etapais ta pačia skarda. Gatavą maistą per 2 val. atvėsink, tolesnių dienų porcijas užšaldyk ir atitirpink šaldytuve."
-      ],
-      "tag": "Naujas patiekalas",
-      "method": "one_sheet_pan",
-      "cookware": "Viena orkaitės skarda, kepimo popierius, termometras",
-      "instructionsFollowIngredients": true
-    },
-    {
-      "id": "eriena_1",
-      "slot": "PIETŪS",
-      "title": "Ėrienos kepsneliai su feta ir paprikomis",
-      "subtitle": "Tik nurodyti ingredientai · vienos skardos gaminimas",
-      "mins": 55,
-      "photo": "https://gimmedelicious.com/wp-content/uploads/2020/02/Healthy-Sheet-Pan-Chicken-Sweet-Potato-and-Broccoli-20.jpg",
-      "credit": "Iliustracinė nuotrauka, nėra tikslus patiekalo vaizdas",
-      "image_link": "https://gimmedelicious.com/wp-content/uploads/2020/02/Healthy-Sheet-Pan-Chicken-Sweet-Potato-and-Broccoli-20.jpg",
-      "ingredients": {
-        "lamb": 255,
-        "potato": 180,
-        "pepper": 200,
-        "carrot": 150,
-        "tomato": 150,
-        "feta": 45,
-        "yogurt": 130,
-        "oil": 9
-      },
-      "steps": [
-        "Vienai porcijai pasiruošk: 255 g ėrienos kumpio, 180 g bulvių, 200 g paprikų, 150 g morkų, 150 g pomidorų, 45 g fetos, 130 g graikiško jogurto, 9 g alyvuogių aliejaus. Gaminant 3–4 porcijas, kiekvieną kiekį padaugink iš porcijų skaičiaus. Jokių papildomų maisto produktų nenaudok.",
-        "Įkaitink orkaitę iki 200 °C. 180 g bulvių supjaustyk skiltelėmis (iki 1,5 cm), 150 g morkų supjaustyk plonais griežinėliais ir paskleisk vienu sluoksniu ant vienos didelės skardos. 9 g alyvuogių aliejaus tolygiai paskirstyk ant kepamų daržovių. Kepk 15–20 min., kad pradėtų minkštėti.",
-        "Paruošk minkštesnes daržoves: 200 g paprikų supjaustyk juostelėmis, 150 g pomidorų supjaustyk skiltelėmis. Sudėk jas prie apkeptų daržovių vienu sluoksniu. Dabar pridėk pagrindinį ingredientą ir kepk kartu.",
-        "255 g ėrienos kumpio supjaustyk 3 cm gabaliukais, paskleisk skardos laisvoje dalyje ir kepk apie 18–25 min. iki bent 63 °C viduje. Palik 3 min. pailsėti.",
-        "Išėmus skardą iš orkaitės ant patiekalo užtrupink 45 g fetos; fetos papildomai nekepti nereikia.",
-        "Patiekiant, atskirai ir be kaitinimo pridėk 130 g graikiško jogurto. Jogurtą naudok kaip vieno ingrediento padažą.",
-        "Jei 3–4 porcijų produktai netelpa vienu sluoksniu, kepk keliais etapais ta pačia skarda. Gatavą maistą per 2 val. atvėsink, tolesnių dienų porcijas užšaldyk ir atitirpink šaldytuve."
-      ],
-      "tag": "Naujas patiekalas",
-      "method": "one_sheet_pan",
-      "cookware": "Viena orkaitės skarda, kepimo popierius, termometras",
-      "instructionsFollowIngredients": true
-    },
-    {
-      "id": "samas_grybai",
-      "slot": "VAKARIENĖ",
-      "title": "Šamas su pievagrybiais ir paprikomis",
-      "subtitle": "Tik nurodyti ingredientai · vienos skardos gaminimas",
-      "mins": 55,
-      "photo": "https://res.cloudinary.com/solin-fitness/image/upload/c_scale%2Cw_500%2Cq_auto%2Cf_auto/single-meal-images/tdngx9eqwvvoqopqyxmh",
-      "credit": "Solin Fitness / iliustracinė nuotrauka (recepto varianto iliustracija)",
-      "image_link": "https://res.cloudinary.com/solin-fitness/image/upload/c_scale%2Cw_500%2Cq_auto%2Cf_auto/single-meal-images/tdngx9eqwvvoqopqyxmh",
-      "ingredients": {
-        "catfish": 330,
-        "mushroom": 225,
-        "pepper": 135,
-        "carrot": 110,
-        "cottage": 220,
-        "oil": 13,
-        "walnut": 20
-      },
-      "steps": [
-        "Vienai porcijai pasiruošk: 330 g šamo filė, 225 g pievagrybių, 135 g paprikų, 110 g morkų, 220 g grūdėtos varškės, 13 g alyvuogių aliejaus, 20 g graikinių riešutų. Gaminant 3–4 porcijas, kiekvieną kiekį padaugink iš porcijų skaičiaus. Jokių papildomų maisto produktų nenaudok.",
-        "Įkaitink orkaitę iki 200 °C. 110 g morkų supjaustyk plonais griežinėliais ir paskleisk vienu sluoksniu ant vienos didelės skardos. 13 g alyvuogių aliejaus tolygiai paskirstyk ant kepamų daržovių. Kepk 15–20 min., kad pradėtų minkštėti.",
-        "Paruošk minkštesnes daržoves: 135 g paprikų supjaustyk juostelėmis, 225 g pievagrybių supjaustyk puselėmis. Sudėk jas prie apkeptų daržovių vienu sluoksniu. Dabar pridėk pagrindinį ingredientą ir kepk kartu.",
-        "330 g šamo filė į laisvą tos pačios skardos dalį dėk tik paskutinėms maždaug 12–20 min. Kepk iki 63 °C filė centre.",
-        "Patiekiant, atskirai ir be kaitinimo pridėk 220 g grūdėtos varškės, 20 g graikinių riešutų. Graikinius riešutus paskleisk ant patiekalo.",
+        "Vienai porcijai pasiruošk: 320 g šamo filė, 230 g kopūstų, 145 g paprikų, 90 g morkų, 90 g raugintų kopūstų, 210 g grūdėtos varškės, 12 g alyvuogių aliejaus, 18 g graikinių riešutų. Gaminant 3–4 porcijas, kiekvieną kiekį padaugink iš porcijų skaičiaus. Jokių papildomų maisto produktų nenaudok.",
+        "Įkaitink orkaitę iki 200 °C. 90 g morkų supjaustyk plonais griežinėliais, 230 g kopūstų supjaustyk juostelėmis ir paskleisk vienu sluoksniu ant vienos didelės skardos. 12 g alyvuogių aliejaus tolygiai paskirstyk ant kepamų daržovių. Kepk 15–20 min., kad pradėtų minkštėti.",
+        "Paruošk minkštesnes daržoves: 145 g paprikų supjaustyk juostelėmis. Sudėk jas prie apkeptų daržovių vienu sluoksniu. Dabar pridėk pagrindinį ingredientą ir kepk kartu.",
+        "320 g šamo filė į laisvą tos pačios skardos dalį dėk tik paskutinėms maždaug 12–20 min. Kepk iki 63 °C filė centre.",
+        "Patiekiant, atskirai ir be kaitinimo pridėk 210 g grūdėtos varškės, 90 g raugintų kopūstų, 18 g graikinių riešutų. Graikinius riešutus paskleisk ant patiekalo.",
         "Jei 3–4 porcijų produktai netelpa vienu sluoksniu, kepk keliais etapais ta pačia skarda. Gatavą maistą per 2 val. atvėsink, tolesnių dienų porcijas užšaldyk ir atitirpink šaldytuve."
       ],
       "tag": "Orkaitės patiekalas",
+      "method": "one_sheet_pan",
+      "cookware": "Viena orkaitės skarda, kepimo popierius, termometras",
+      "instructionsFollowIngredients": true
+    },
+    {
+      "id": "vistiena_citrinine",
+      "slot": "PIETŪS",
+      "title": "Vištiena su burokėliais ir batatais",
+      "subtitle": "Tik nurodyti ingredientai · vienos skardos gaminimas",
+      "mins": 55,
+      "photo": "https://gimmedelicious.com/wp-content/uploads/2020/02/Healthy-Sheet-Pan-Chicken-Sweet-Potato-and-Broccoli-20.jpg",
+      "credit": "Gimme Delicious / iliustracinė nuotrauka (recepto varianto iliustracija)",
+      "image_link": "https://gimmedelicious.com/wp-content/uploads/2020/02/Healthy-Sheet-Pan-Chicken-Sweet-Potato-and-Broccoli-20.jpg",
+      "ingredients": {
+        "chicken": 310,
+        "sweetpotato": 170,
+        "beet": 165,
+        "carrot": 165,
+        "mushroom": 105,
+        "yogurt": 190,
+        "oil": 10
+      },
+      "steps": [
+        "Vienai porcijai pasiruošk: 310 g vištienos filė, 170 g saldžiųjų bulvių, 165 g burokėlių, 165 g morkų, 105 g pievagrybių, 190 g graikiško jogurto, 10 g alyvuogių aliejaus. Gaminant 3–4 porcijas, kiekvieną kiekį padaugink iš porcijų skaičiaus. Jokių papildomų maisto produktų nenaudok.",
+        "Įkaitink orkaitę iki 200 °C. 170 g saldžiųjų bulvių supjaustyk kubeliais (iki 1,5 cm), 165 g morkų supjaustyk plonais griežinėliais, 165 g burokėlių supjaustyk smulkiais kubeliais (apie 1 cm) ir paskleisk vienu sluoksniu ant vienos didelės skardos. 10 g alyvuogių aliejaus tolygiai paskirstyk ant kepamų daržovių. Kepk 15–20 min., kad pradėtų minkštėti.",
+        "Paruošk minkštesnes daržoves: 105 g pievagrybių supjaustyk puselėmis. Sudėk jas prie apkeptų daržovių vienu sluoksniu. Dabar pridėk pagrindinį ingredientą ir kepk kartu.",
+        "310 g vištienos filė supjaustyk 2–3 cm gabaliukais. Sudėk į laisvą tos pačios skardos dalį ir kepk apie 18–25 min., kol viduje bus bent 74 °C.",
+        "Patiekiant, atskirai ir be kaitinimo pridėk 190 g graikiško jogurto. Jogurtą naudok kaip vieno ingrediento padažą.",
+        "Jei 3–4 porcijų produktai netelpa vienu sluoksniu, kepk keliais etapais ta pačia skarda. Gatavą maistą per 2 val. atvėsink, tolesnių dienų porcijas užšaldyk ir atitirpink šaldytuve."
+      ],
+      "tag": "Orkaitės patiekalas",
+      "method": "one_sheet_pan",
+      "cookware": "Viena orkaitės skarda, kepimo popierius, termometras",
+      "instructionsFollowIngredients": true
+    },
+    {
+      "id": "lasisa_1",
+      "slot": "VAKARIENĖ",
+      "title": "Lašiša su burokėliais ir pievagrybiais",
+      "subtitle": "Tik nurodyti ingredientai · vienos skardos gaminimas",
+      "mins": 55,
+      "photo": "https://res.cloudinary.com/solin-fitness/image/upload/c_scale%2Cw_500%2Cq_auto%2Cf_auto/single-meal-images/tdngx9eqwvvoqopqyxmh",
+      "credit": "Iliustracinė nuotrauka, nėra tikslus patiekalo vaizdas",
+      "image_link": "https://res.cloudinary.com/solin-fitness/image/upload/c_scale%2Cw_500%2Cq_auto%2Cf_auto/single-meal-images/tdngx9eqwvvoqopqyxmh",
+      "ingredients": {
+        "salmon": 285,
+        "beet": 180,
+        "pepper": 180,
+        "mushroom": 175,
+        "carrot": 100,
+        "cottage": 200,
+        "oil": 8
+      },
+      "steps": [
+        "Vienai porcijai pasiruošk: 285 g lašišos filė, 180 g burokėlių, 180 g paprikų, 175 g pievagrybių, 100 g morkų, 200 g grūdėtos varškės, 8 g alyvuogių aliejaus. Gaminant 3–4 porcijas, kiekvieną kiekį padaugink iš porcijų skaičiaus. Jokių papildomų maisto produktų nenaudok.",
+        "Įkaitink orkaitę iki 200 °C. 100 g morkų supjaustyk plonais griežinėliais, 180 g burokėlių supjaustyk smulkiais kubeliais (apie 1 cm) ir paskleisk vienu sluoksniu ant vienos didelės skardos. 8 g alyvuogių aliejaus tolygiai paskirstyk ant kepamų daržovių. Kepk 15–20 min., kad pradėtų minkštėti.",
+        "Paruošk minkštesnes daržoves: 180 g paprikų supjaustyk juostelėmis, 175 g pievagrybių supjaustyk puselėmis. Sudėk jas prie apkeptų daržovių vienu sluoksniu. Dabar pridėk pagrindinį ingredientą ir kepk kartu.",
+        "285 g lašišos filė į laisvą tos pačios skardos dalį dėk tik paskutinėms maždaug 12–20 min. Kepk iki 63 °C filė centre.",
+        "Patiekiant, atskirai ir be kaitinimo pridėk 200 g grūdėtos varškės.",
+        "Jei 3–4 porcijų produktai netelpa vienu sluoksniu, kepk keliais etapais ta pačia skarda. Gatavą maistą per 2 val. atvėsink, tolesnių dienų porcijas užšaldyk ir atitirpink šaldytuve."
+      ],
+      "tag": "Naujas patiekalas",
       "method": "one_sheet_pan",
       "cookware": "Viena orkaitės skarda, kepimo popierius, termometras",
       "instructionsFollowIngredients": true
@@ -391,39 +390,39 @@
   ],
   "days": [
     {
-      "date": "2026-11-23",
-      "lunch": "kiauliena",
-      "dinner": "lasisa"
+      "date": "2026-12-14",
+      "lunch": "kalakutiena_keptuve",
+      "dinner": "samas_kopustai"
     },
     {
-      "date": "2026-11-24",
-      "lunch": "kiauliena",
-      "dinner": "lasisa"
+      "date": "2026-12-15",
+      "lunch": "kalakutiena_keptuve",
+      "dinner": "samas_kopustai"
     },
     {
-      "date": "2026-11-25",
-      "lunch": "kiauliena",
-      "dinner": "lasisa"
+      "date": "2026-12-16",
+      "lunch": "kalakutiena_keptuve",
+      "dinner": "samas_kopustai"
     },
     {
-      "date": "2026-11-26",
-      "lunch": "eriena_1",
-      "dinner": "samas_grybai"
+      "date": "2026-12-17",
+      "lunch": "vistiena_citrinine",
+      "dinner": "lasisa_1"
     },
     {
-      "date": "2026-11-27",
-      "lunch": "eriena_1",
-      "dinner": "samas_grybai"
+      "date": "2026-12-18",
+      "lunch": "vistiena_citrinine",
+      "dinner": "lasisa_1"
     },
     {
-      "date": "2026-11-28",
-      "lunch": "eriena_1",
-      "dinner": "samas_grybai"
+      "date": "2026-12-19",
+      "lunch": "vistiena_citrinine",
+      "dinner": "lasisa_1"
     },
     {
-      "date": "2026-11-29",
-      "lunch": "eriena_1",
-      "dinner": "samas_grybai"
+      "date": "2026-12-20",
+      "lunch": "vistiena_citrinine",
+      "dinner": "lasisa_1"
     }
   ],
   "stores": [
@@ -485,14 +484,6 @@
       "url": "https://farmlio.lt/pardavejai/zuveja/prekes/afrikinio-samo-file-su-oda"
     },
     {
-      "id": "potato",
-      "store": "farmlio",
-      "name": "Bulvės, 5 kg",
-      "packGrams": 5000,
-      "priceEur": 7.5,
-      "url": "https://farmlio.lt/pardavejai/sergejus-antuchevicius/prekes/bulves"
-    },
-    {
       "id": "carrot",
       "store": "farmlio",
       "name": "Morkos, 1 kg",
@@ -500,6 +491,15 @@
       "priceEur": 2,
       "url": "https://farmlio.lt/pardavejai/andzej/prekes/morkos",
       "sourceName": "Morkos"
+    },
+    {
+      "id": "beet",
+      "store": "farmlio",
+      "name": "Burokai, 1 kg",
+      "packGrams": 1000,
+      "priceEur": 1.5,
+      "url": "https://farmlio.lt/pardavejai/andzej/prekes/burokai",
+      "sourceName": "Burokėliai"
     },
     {
       "id": "cottage",
@@ -563,10 +563,10 @@
     {
       "title": "Sekmadienis",
       "subtitle": "I–III dienoms",
-      "summary": "Kiaulienos išpjova su paprika ir batatais + Lašiša su pomidorais ir feta",
+      "summary": "Kalakutiena su batatais, paprika ir svogūnais + Šamas su kopūstais ir raugintomis daržovėmis",
       "servings": {
-        "kiauliena": 3,
-        "lasisa": 3
+        "kalakutiena_keptuve": 3,
+        "samas_kopustai": 3
       },
       "steps": [
         "Pasverk tik kiekviename recepte nurodytus ingredientus ir jų kiekius padaugink iš 3 porcijų.",
@@ -579,10 +579,10 @@
     {
       "title": "Trečiadienis",
       "subtitle": "IV–VII dienoms",
-      "summary": "Ėrienos kepsneliai su feta ir paprikomis + Šamas su pievagrybiais ir paprikomis",
+      "summary": "Vištiena su burokėliais ir batatais + Lašiša su burokėliais ir pievagrybiais",
       "servings": {
-        "eriena_1": 4,
-        "samas_grybai": 4
+        "vistiena_citrinine": 4,
+        "lasisa_1": 4
       },
       "steps": [
         "Pasverk tik kiekviename recepte nurodytus ingredientus ir jų kiekius padaugink iš 4 porcijų.",

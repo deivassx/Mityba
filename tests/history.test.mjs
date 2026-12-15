@@ -4,36 +4,55 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
-import {archiveMenu} from '../scripts/history.mjs';
+import {archiveMenu,retainedWeeks,retainMenuWindow} from '../scripts/history.mjs';
 const current=JSON.parse(await fs.readFile(new URL('../data/menu.json',import.meta.url),'utf8'));
-test('archyvas išlaiko visas savaites, rūšiuoja naujausias pirmas ir atnaujina tą pačią savaitę',async t=>{
-  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'mityba-history-'));
-  t.after(async()=>{assert.ok(path.resolve(dir).startsWith(path.resolve(os.tmpdir())+path.sep));await fs.rm(dir,{recursive:true});});
-  const previous=structuredClone(current); previous.meta.weekStart='2026-11-02';
-  await archiveMenu(previous,dir); await archiveMenu(current,dir);
-  const updated=structuredClone(current); updated.recipes[0].title='Atnaujintas patiekalas';
-  const index=await archiveMenu(updated,dir);
-  assert.deepEqual(index.map(x=>x.weekStart),[current.meta.weekStart,'2026-11-02']);
-  assert.deepEqual(JSON.parse(await fs.readFile(path.join(dir,'2026-11-02.json'),'utf8')),previous);
-  assert.deepEqual(JSON.parse(await fs.readFile(path.join(dir,current.meta.weekStart+'.json'),'utf8')),updated);
-  await assert.rejects(()=>archiveMenu({meta:{weekStart:'../invalid'},days:[]},dir));
+const frozen=new Date('2026-12-15T12:00:00Z');
+function redated(week,title) {
+  const m=structuredClone(current);m.meta.weekStart=week;
+  m.days=m.days.map((d,i)=>({...d,date:new Date(Date.parse(week+'T00:00:00Z')+i*86400000).toISOString().slice(0,10)}));
+  if(title)m.recipes[0].title=title;
+  return m;
+}
+test('Lietuvos savaitės ribos, sekmadienis, metų ir vasaros laiko sandūros',()=>{
+  assert.deepEqual(retainedWeeks(frozen),['2026-12-14','2026-12-21']);
+  assert.deepEqual(retainedWeeks(new Date('2026-12-20T21:59:59Z')),['2026-12-14','2026-12-21']);
+  assert.deepEqual(retainedWeeks(new Date('2026-12-20T22:00:00Z')),['2026-12-21','2026-12-28']);
+  assert.deepEqual(retainedWeeks(new Date('2026-12-31T23:00:00Z')),['2026-12-28','2027-01-04']);
+  assert.deepEqual(retainedWeeks(new Date('2026-06-07T21:00:00Z')),['2026-06-08','2026-06-15']);
 });
-test('puslapis atidaro naujausią, perjungia visą meniu ir grįžta iš istorijos',async()=>{
-  const old=structuredClone(current); old.meta.weekStart='2026-10-26';old.days=old.days.map((day,i)=>({...day,date:new Date(Date.parse('2026-10-26T00:00:00Z')+i*86400000).toISOString().slice(0,10)}));old.recipes[0].title='Ankstesnės savaitės receptas';
-  const nodes=new Map();
+test('pašalina pasenusius ir tolimesnius planus, išsaugo dvi aktualias savaites',async t=>{
+  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'mityba-history-'));
+  t.after(async()=>{assert.equal(path.dirname(dir),path.resolve(os.tmpdir()));await fs.rm(dir,{recursive:true});});
+  for(const week of ['2026-12-07','2026-12-14','2026-12-21','2026-12-28'])await archiveMenu(redated(week),dir);
+  await fs.writeFile(path.join(dir,'notes.txt'),'Palikti');
+  await assert.rejects(()=>retainMenuWindow([redated('2026-12-14')],{directory:dir,now:frozen}));
+  assert.ok((await fs.readdir(dir)).includes('2026-12-07.json'));
+  const menus=[redated('2026-12-14'),redated('2026-12-21')];
+  const ix=await retainMenuWindow(menus,{directory:dir,now:frozen});
+  assert.deepEqual(ix.map(x=>x.weekStart),['2026-12-21','2026-12-14']);
+  assert.deepEqual((await fs.readdir(dir)).sort(),['2026-12-14.json','2026-12-21.json','index.json','notes.txt']);
+  for(const menu of menus)assert.deepEqual(JSON.parse(await fs.readFile(path.join(dir,menu.meta.weekStart+'.json'),'utf8')),menu);
+});
+test('svetainė rodo tik dvi savaites, blokuoja seną nuorodą ir perjungia pilną meniu',async()=>{
+  const thisWeek=redated('2026-12-14','Šios savaitės receptas'),next=redated('2026-12-21','Ateinančios savaitės receptas');
+  const old=redated('2026-12-07','Senas receptas'),future=redated('2026-12-28','Tolimas receptas');
+  const nodes=new Map(),requests=[];
   const node=id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:'',textContent:'',addEventListener(){}});return nodes.get(id);};
-  const files={'./data/menu.json':current,'./data/history/index.json':[current,old].map(m=>({weekStart:m.meta.weekStart,weekEnd:m.days.at(-1).date,recipes:m.recipes.map(r=>r.title)})),'./data/history/2026-10-26.json':old};
-  const context=vm.createContext({URL,Intl,Date,console,location:{href:'https://example.test/Mityba/',protocol:'https:'},window:{addEventListener(){},history:{pushState(){}}},document:{getElementById:node},localStorage:{getItem(){return null;}},fetch:async url=>({ok:!!files[url],status:files[url]?200:404,json:async()=>structuredClone(files[url])})});
+  const entries=[old,thisWeek,next,future].map(m=>({weekStart:m.meta.weekStart,weekEnd:m.days.at(-1).date,recipes:m.recipes.map(r=>r.title)}));
+  const files={'./data/menu.json':old,'./data/history/index.json':entries,'./data/history/2026-12-14.json':thisWeek,'./data/history/2026-12-21.json':next};
+  class Clock extends Date{constructor(...args){super(...(args.length?args:[+frozen]));}static now(){return +frozen;}}
+  const context=vm.createContext({URL,Intl,Date:Clock,console,location:{href:'https://example.test/Mityba/?week=2026-12-07',protocol:'https:'},window:{addEventListener(){},history:{pushState(){},replaceState(){}}},document:{getElementById:node},fetch:async url=>{requests.push(url);return {ok:!!files[url],status:files[url]?200:404,json:async()=>structuredClone(files[url])};}});
   vm.runInContext(await fs.readFile(new URL('../js/app.js',import.meta.url),'utf8'),context);
   await new Promise(resolve=>setImmediate(resolve));
-  assert.match(node('selected-week').innerHTML,/Artimiausia \/ einamoji savaitė/);
-  assert.match(node('history-list').innerHTML,/aria-current="page"/);
-  await vm.runInContext("selectWeek('2026-10-26')",context);
-  assert.match(node('recipes').innerHTML,/Ankstesnės savaitės receptas/);
-  assert.match(node('selected-week').innerHTML,/Savaitės meniu juodraštis/);
+  assert.match(node('selected-week').innerHTML,/Ši savaitė/);
+  assert.match(node('recipes').innerHTML,/Šios savaitės receptas/);
+  assert.doesNotMatch(node('history-list').innerHTML,/2026-12-07|2026-12-28/);
+  assert.equal((node('history-list').innerHTML.match(/class="history-card"/g)||[]).length,2);
+  await vm.runInContext("selectWeek('2026-12-21')",context);
+  assert.match(node('recipes').innerHTML,/Ateinančios savaitės receptas/);
+  await vm.runInContext("selectWeek('2026-12-07')",context);
+  assert.match(node('history-message').textContent,/tik šios ir ateinančios/);
+  assert.ok(!requests.includes('./data/history/2026-12-07.json'));
   await vm.runInContext('selectWeek()',context);
-  assert.ok(!node('recipes').innerHTML.includes('Ankstesnės savaitės receptas'));
-  await vm.runInContext("selectWeek('2020-01-01')",context);
-  assert.match(node('history-message').textContent,/istorijoje nėra/);
-  assert.match(node('selected-week').innerHTML,/Artimiausia \/ einamoji savaitė/);
+  assert.match(node('recipes').innerHTML,/Šios savaitės receptas/);
 });

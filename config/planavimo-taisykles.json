@@ -1,6 +1,15 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-06",
+  "updatedAt": "2026-12-15",
+  "menuRetention": {
+    "timeZone": "Europe/Vilnius",
+    "keepCurrentWeek": true,
+    "keepNextWeek": true,
+    "deleteOtherWeeklyMenus": true,
+    "defaultWeek": "current",
+    "retainRecipeLibraryForRotation": true,
+    "missingWeekPolicy": "Sukurti iš bibliotekos aiškiai pažymėtą meniu juodraštį, purchaseReady=false. Neišgalvoti kainų ar pirkimo patvirtinimo."
+  },
   "purpose": "Savaites meniu vienam suaugusiajam Vilniuje: sotumas, svorio mazinimas, baltymai, kuo maziau planavimo ir gaminimo laiko.",
   "mealPlan": {
     "days": 7,
@@ -510,6 +519,7 @@
   },
   "implementationStatus": {
     "enforcedByNodePlanner": [
+      "menuRetention (tik ši ir ateinanti savaitė pagal Europe/Vilnius; kitų datų meniu failai pašalinami, einamoji savaitė yra pagrindinė)",
       "mealPlan.days",
       "mealPlan.cookSessions",
       "mealPlan.minRecipes",

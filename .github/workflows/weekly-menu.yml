@@ -2,6 +2,7 @@ name: Savaitės meniu ir GitHub Pages
 on:
   schedule:
     - cron: '17 6 * * 3'
+    - cron: '7 22 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -36,14 +37,17 @@ jobs:
           test -s data/offer-candidates.json
           test -s data/sourcing-links.json
       - name: Testai
-        run: node --test
+        # Rollover is validated before obsolete dated menu files are removed.
+        run: |
+          node scripts/planner.mjs archive
+          node --test
       - name: Generuoti ir patikrinti naują meniu
-        if: github.event_name != 'push'
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 6 * * 3'
         run: |
           EXPECTED_WEEK=$(node --input-type=module -e "import {nextWeekStart} from './scripts/planner.mjs'; console.log(nextWeekStart())")
           echo "EXPECTED_WEEK=$EXPECTED_WEEK" >> "$GITHUB_ENV"
           node scripts/planner.mjs generate
-          node --input-type=module -e "import fs from 'node:fs'; import {assertTargetWeek} from './scripts/planner.mjs'; assertTargetWeek(JSON.parse(fs.readFileSync('data/menu.json','utf8')), '$EXPECTED_WEEK')"
+          node --input-type=module -e "import fs from 'node:fs'; import {assertTargetWeek} from './scripts/planner.mjs'; assertTargetWeek(JSON.parse(fs.readFileSync('data/history/$EXPECTED_WEEK.json','utf8')), '$EXPECTED_WEEK')"
       - name: Surasti kitų ūkių viešus pasiūlymus be mokamo API
         run: node scripts/farm-discovery.mjs
       - name: Palyginti ūkių pasiūlymus ir paskelbti trūkstamų SKU ataskaitą

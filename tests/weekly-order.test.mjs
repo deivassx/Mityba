@@ -7,7 +7,7 @@ const script=await fs.readFile(new URL('../js/weekly-order.js',import.meta.url),
 const win={};
 vm.runInNewContext(script,{window:win,URL,Intl,Date,localStorage:{getItem(){return null}}});
 const {build,demand,copyText,farmerProductLinks}=win.WeeklyShop;
-const load=async week=>JSON.parse(await fs.readFile(new URL('../data/history/'+week+'.json',import.meta.url),'utf8'));
+const load=async week=>JSON.parse(await fs.readFile(new URL('./fixtures/'+(week==='2026-11-09'?'shopping-menu':'fallback-menu')+'.json',import.meta.url),'utf8'));
 const rules=JSON.parse(await fs.readFile(new URL('../config/planavimo-taisykles.json',import.meta.url),'utf8'));
 const sources=JSON.parse(await fs.readFile(new URL('../data/sourcing-links.json',import.meta.url),'utf8'));
 const week1=await load('2026-11-09');

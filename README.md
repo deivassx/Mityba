@@ -147,16 +147,24 @@ produkto `verification` lauke; patikros galiojimo langas – 24 valandos.
 Senesnis publikuotas meniu lieka istoriniu pasiūlymu; kainos gali keistis vėliau.
 Pirkinių varnelės saugomos tik toje naršyklėje ir atskirai kiekvienai savaitei.
 
-## Savaičių istorija
+## Šios ir ateinančios savaitės meniu
 
-Šoninėje juostoje matomos visų išsaugotų savaičių kortelės, naujausios pirmiausia.
-Atidarius svetainę rodomas naujausias meniu; paspaudus kortelę – visas tos savaitės
+Šoninėje juostoje matomos tik šios ir ateinančios savaitės kortelės.
+Atidarius svetainę rodoma einamoji savaitė; paspaudus kortelę – visas tos savaitės
 planas, receptai, pirkiniai ir gaminimas. Nuoroda su `?week=YYYY-MM-DD` leidžia
 pasidalyti pasirinkta savaite. Telefone korteles galima slinkti horizontaliai.
 
 Pilni meniu saugomi `data/history/YYYY-MM-DD.json`, kortelių sąrašas –
-`data/history/index.json`. Kiekvieną kartą sėkmingai generuojant išsaugoma ankstesnė
-ir nauja savaitė. Pakartotinai generuojant tą pačią savaitę atnaujinamas jos meniu;
-kitų savaičių failai išlieka. Senesnių savaičių kainos iš naujo netikrinamos.
+`data/history/index.json`. `node scripts/planner.mjs archive` validuoja abu planus,
+pašalina visų kitų datų meniu failus ir nustato `data/menu.json` į einamąją savaitę.
+Savaitės ribos skaičiuojamos pagal Lietuvos laiką, nuo pirmadienio iki sekmadienio.
+Taisyklė saugoma `config/planavimo-taisykles.json` → `menuRetention`.
 
-Svetainė automatiškai atidaro artimiausią / tuo metu galiojančią savaitę pagal Lietuvos laiką. Planams neleidžiama apsimesti patikrintomis kainomis. Ankstesni rugsėjo–lapkričio pavyzdiniai meniu pašalinti; vietoje jų sukurti 9 nauji planai nuo 2026-11-09 iki 2027-01-04. Produktų kainos ir ūkių tiekimas šiems būsimiems planams dar nėra patikrinti. Savaitės turi 4 skirtingus vienos skardos receptus, 2 valgymus kasdien, 2 gaminimus per savaitę. `meta.isPlanningSeries=true` planai nėra pirkimui patvirtinti; kalakutienai, jautienai ir vištienai prekių URL laukiama ūkininkų patikros. Šie produktai nebus klaidingai rodomi kaip pirkimas iš Barbora. `node scripts/planner.mjs archive` saugo tokius aiškiai pažymėtus planus tik kaip nepatvirtintą pirkinių sąrašą. Savaitės biudžeto negalima patvirtinti, kol trūksta ūkininkų kainų.
+Kasdien 22:07 UTC automatika atnaujina šį dviejų savaičių langą. Trūkstama savaitė
+sudaroma iš 48 receptų bibliotekos kaip aiškiai pažymėtas meniu juodraštis
+(`isPlanningSeries=true`, `purchaseReady=false`), be tariamo kainų patvirtinimo.
+Receptų biblioteka lieka rotacijai; seni savaitiniai planai nepublikuojami.
+Svetainė taip pat filtruoja pasenusias ir tolimesnes savaites, atmeta senas
+`?week=` nuorodas ir grąžina vartotoją į aktualų meniu. Sugrįžus į ilgai atidarytą
+kortelę, pasenęs pasirinkimas atnaujinamas. Pirkinių sąrašas ir toliau skaičiuojamas
+tik vienai pasirinktai savaitei, ne abiem kartu.

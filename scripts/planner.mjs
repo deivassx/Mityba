@@ -1,9 +1,10 @@
 import fs from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { archiveMenu } from './history.mjs';
+import { archiveMenu,retainedWeeks } from './history.mjs';
 import { selectWeeklyRecipes } from './rotation.mjs';
 import { buildInstructions } from './recipe-instructions.mjs';
+import {maintainMenuWindow} from './menu-window.mjs';
 
 export const vegetables = ['broccoli','carrot','beet','pepper','mushroom','tomato','onion','cabbage','sauerkraut'];
 const assert = (condition, message) => { if (!condition) throw Error(message); };
@@ -167,6 +168,7 @@ export async function generate(now=new Date()) {
       catch(e) { if(e.code!=='ENOENT')throw e; }
       await archiveMenu(preplanned);
       await fs.writeFile('data/menu.json',JSON.stringify(preplanned,null,2)+'\n');
+      await maintainMenuWindow({now,validate});
       console.log('Aktyvuotas suplanuotas savaitės '+week+' meniu; pirkimo patvirtinimo būsena nepakeista.');
       return preplanned;
     }
@@ -201,12 +203,13 @@ export async function generate(now=new Date()) {
   catch(e) { if(e.code!=='ENOENT') throw e; }
   await archiveMenu(menu);
   await fs.writeFile('data/menu.json',JSON.stringify(menu,null,2)+'\n');
+  await maintainMenuWindow({now,validate});
   return menu;
 }
 
 export async function verifyPublished(base, attempts=20, expectedWeek) {
   const expected=await fs.readFile('data/menu.json','utf8');
-  if(expectedWeek)assertTargetWeek(JSON.parse(expected),expectedWeek);
+  if(expectedWeek)assertTargetWeek(JSON.parse(await fs.readFile('data/history/'+expectedWeek+'.json','utf8')),expectedWeek);
   let error;
   for(let i=0;i<attempts;i++) {
     try {
@@ -214,10 +217,19 @@ export async function verifyPublished(base, attempts=20, expectedWeek) {
       const actual=await get(root+'data/menu.json?revision='+Date.now());
       assert(JSON.stringify(JSON.parse(actual))===JSON.stringify(JSON.parse(expected)),'Publikuotas meniu nesutampa');
       const index=JSON.parse(await fs.readFile('data/history/index.json','utf8'));
+      const weeks=retainedWeeks();
+      assert(index.length===2 && weeks.every(week=>index.some(entry=>entry.weekStart===week)),'Publikuojamos ne šios ir ateinančios savaitės');
+      assert(JSON.parse(actual).meta.weekStart===weeks[0],'Pagrindinis meniu nėra einamosios savaitės');
       assert(JSON.stringify(JSON.parse(await get(root+'data/history/index.json?revision='+Date.now())))===JSON.stringify(index),'Publikuota istorija nesutampa');
       for(const entry of index) {
         const file='data/history/'+entry.weekStart+'.json';
         assert(JSON.stringify(JSON.parse(await get(root+file)))===JSON.stringify(JSON.parse(await fs.readFile(file,'utf8'))),'Archyvo meniu nesutampa: '+entry.weekStart);
+      }
+      for(const date of [Date.parse(weeks[0]+'T00:00:00Z')-7*86400000,Date.parse(weeks[1]+'T00:00:00Z')+7*86400000]) {
+        const obsolete=new Date(date).toISOString().slice(0,10);
+        const response=await fetch(root+'data/history/'+obsolete+'.json?revision='+Date.now(),{signal:AbortSignal.timeout(30000)});
+        await response.body?.cancel();
+        assert(response.status===404,'Pašalintas meniu vis dar pasiekiamas: '+obsolete);
       }
       const html=await get(root); assert(html.includes('id="days"') && html.includes('./js/app.js') && html.includes('id="history-list"'),'Svetainės HTML netinkamas');
       for(const file of ['js/app.js','css/style.css']) assert((await get(root+file)).length>0,'Tuščias failas');
@@ -230,11 +242,7 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   try {
     if(process.argv[2]==='generate') await generate();
     else if(process.argv[2]==='archive') {
-      const menu=JSON.parse(await fs.readFile('data/menu.json','utf8'));
-      const isDraft=menu.meta?.isPlanningSeries===true;
-      validate(menu,!isDraft);
-      if(!isDraft)assert(menu.products.every(p=>positive(p.priceEur) && p.verification?.url===p.url),'Išsaugotame meniu nėra kainų patikros įrodymų');
-      await archiveMenu(menu);
+      await maintainMenuWindow({validate});
     }
     else if(process.argv[2]==='published') await verifyPublished(process.argv[3],20,process.env.EXPECTED_WEEK);
     else {

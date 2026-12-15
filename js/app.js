@@ -70,16 +70,14 @@ function render() {
 }
 let latestMenu, historyEntries=[], selectionRequest=0;
 const weekLabel = (start,end) => `${start} – ${end}`;
+function activeWeeks() {
+  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Vilnius',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
+  const date=new Date(`${parts.year}-${parts.month}-${parts.day}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate()-((date.getUTCDay()+6)%7));
+  return [date.toISOString().slice(0,10),new Date(+date+7*86400000).toISOString().slice(0,10)];
+}
 function preferredWeek() {
-  // Automatikos aktyvuota savaitė turi būti matoma iš karto po publikavimo.
-  if(latestMenu?.meta?.weekStart)return latestMenu.meta.weekStart;
-  const dateParts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Vilnius',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
-  const parts=Object.fromEntries(dateParts.map(p=>[p.type,p.value]));
-  const today=`${parts.year}-${parts.month}-${parts.day}`;
-  const sorted=[...historyEntries].sort((a,b)=>a.weekStart.localeCompare(b.weekStart));
-  return sorted.find(e=>e.weekStart<=today&&e.weekEnd>=today)?.weekStart
-    || sorted.find(e=>e.weekStart>today)?.weekStart
-    || sorted.at(-1)?.weekStart || latestMenu?.meta?.weekStart;
+  return activeWeeks().find(week=>week===latestMenu?.meta?.weekStart||historyEntries.some(entry=>entry.weekStart===week));
 }
 async function loadJson(path) {
   const response=await fetch(path,{cache:'no-store'});
@@ -87,15 +85,13 @@ async function loadJson(path) {
   return response.json();
 }
 function renderHistory() {
-  const dateParts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Vilnius',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
-  const parts=Object.fromEntries(dateParts.map(p=>[p.type,p.value]));
-  const today=`${parts.year}-${parts.month}-${parts.day}`;
+  const weeks=activeWeeks();
   const preferred=preferredWeek();
   document.getElementById('history-list').innerHTML=[...historyEntries]
+    .filter(entry=>weeks.includes(entry.weekStart))
     .sort((a,b)=>a.weekStart.localeCompare(b.weekStart)).map(entry=>{
       const current=entry.weekStart===state.input.meta.weekStart;
-      const isCurrent=entry.weekStart<=today&&entry.weekEnd>=today;
-      const label=entry.weekStart===preferred?'Artimiausias meniu':isCurrent?'Ši savaitė':entry.weekStart>today?'Būsima savaitė':'Praėjusi savaitė';
+      const label=entry.weekStart===weeks[0]?'Ši savaitė':'Ateinanti savaitė';
       const badge=entry.isPlanningSeries?'<span class="pillgreen">Tiekėjai tikrinami</span>':entry.isExample?'<span class="pillgreen">Pavyzdinis</span>':'';
       return `<a class="history-card" href="${entry.weekStart===preferred?'./':'?week='+encodeURIComponent(entry.weekStart)}" data-week="${safe(entry.weekStart)}"${current?' aria-current="page"':''}>${entry.photo?`<img src="${safe(safeUrl(entry.photo))}" alt="" loading="lazy" onerror="this.hidden=true">`:''}<div class="history-card-body"><span class="pillgreen">${safe(label)}</span>${badge}<strong>${safe(weekLabel(entry.weekStart,entry.weekEnd))}</strong><small>${safe(entry.recipes.length)} patiekalai · 7 dienos</small><small>${safe(entry.recipes.join(' · '))}</small></div></a>`;
     }).join('');
@@ -127,6 +123,7 @@ async function selectWeek(week,updateUrl=true) {
   message.textContent='';
   try {
     const selected=week||preferredWeek();
+    if(!activeWeeks().includes(selected))throw Error('Rodomi tik šios ir ateinančios savaitės meniu.');
     const fromBase=selected===latestMenu.meta.weekStart;
     if(!fromBase&&!historyEntries.some(entry=>entry.weekStart===selected)) throw Error('Šios savaitės meniu istorijoje nėra.');
     message.textContent=fromBase?'':'Kraunamas pasirinktos savaitės meniu…';
@@ -137,8 +134,8 @@ async function selectWeek(week,updateUrl=true) {
     renderWeeklyShopping(menu,request);
     const preferred=selected===preferredWeek();
     document.getElementById('selected-week').innerHTML =
-       `${preferred?'Artimiausia / einamoji savaitė':'Pasirinkta savaitė'} · ${safe(weekLabel(menu.meta.weekStart,menu.days.at(-1).date))}
-       ${preferred?'':'<a href="./" data-latest>Grįžti į artimiausią savaitę →</a>'}
+       `${selected===activeWeeks()[0]?'Ši savaitė':'Ateinanti savaitė'} · ${safe(weekLabel(menu.meta.weekStart,menu.days.at(-1).date))}
+       ${preferred?'':'<a href="./" data-latest>Grįžti į šią savaitę →</a>'}
        <div class="sub">${menu.meta.isPlanningSeries?'Savaitės meniu juodraštis. Ūkininkų produktų kainos ir pilnas pirkinių krepšelis dar nepatvirtinti.':menu.meta.isExample?'Pavyzdinis meniu.':'Rodomi to meto kainų įverčiai; patikrink juos prieš pirkdamas.'}</div>`;
     message.textContent='';
     if(updateUrl) {
@@ -158,13 +155,27 @@ document.getElementById('selected-week').addEventListener('click',event=>{
   event.preventDefault(); selectWeek();
 });
 window.addEventListener('popstate',()=>selectWeek(new URL(location.href).searchParams.get('week'),false));
+const openedWeek=activeWeeks()[0];
+function refreshWeekBoundary() {
+  if(openedWeek!==activeWeeks()[0] || state&&!activeWeeks().includes(state.input.meta.weekStart))location.reload();
+}
+window.addEventListener('focus',refreshWeekBoundary);
+if(window.setInterval)window.setInterval(refreshWeekBoundary,60000);
 loadJson('./data/menu.json')
  .then(async data=>{
-   latestMenu=data; state=makeData(data); render();
+   latestMenu=data;
    try { historyEntries=await loadJson('./data/history/index.json'); }
    catch(error) { document.getElementById('history-message').textContent='Nepavyko įkelti meniu istorijos. Bandyk dar kartą vėliau.'; }
    if(!historyEntries.length) historyEntries=[{weekStart:data.meta.weekStart,weekEnd:data.days.at(-1).date,recipes:data.recipes.map(r=>r.title),photo:data.recipes[0]?.photo}];
-   renderHistory(); await selectWeek(new URL(location.href).searchParams.get('week'),false);
+   historyEntries=historyEntries.filter(entry=>activeWeeks().includes(entry.weekStart));
+   if(!preferredWeek())throw Error('Šios ir ateinančios savaitės meniu dar neparuošti.');
+   const requested=new URL(location.href).searchParams.get('week');
+   const available=activeWeeks().includes(requested)&&historyEntries.some(entry=>entry.weekStart===requested);
+   await selectWeek(available?requested:undefined,false);
+   if(requested&&!available) {
+     const url=new URL(location.href);url.searchParams.delete('week');window.history.replaceState?.({},'',url);
+     document.getElementById('history-message').textContent='Šis meniu pašalintas. Rodoma aktuali savaitė.';
+   }
  })
  .catch(error=>{
    const target=document.getElementById('days');

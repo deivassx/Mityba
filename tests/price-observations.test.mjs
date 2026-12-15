@@ -26,7 +26,7 @@ test('Kitas SKU ar nepatikimas produkto pavadinimas negali turėti šios kainos'
 test('Patvirtintos oficialaus puslapio kainos rodomos kaip orientacinės vienos savaitės kainos',async()=>{
  const js=await fs.readFile(new URL('../js/weekly-order.js',import.meta.url),'utf8');
  const sources=JSON.parse(await fs.readFile(new URL('../data/sourcing-links.json',import.meta.url),'utf8'));
- const menu=JSON.parse(await fs.readFile(new URL('../data/history/2026-11-09.json',import.meta.url),'utf8'));
+ const menu=JSON.parse(await fs.readFile(new URL('./fixtures/shopping-menu.json',import.meta.url),'utf8'));
  const catalog=JSON.parse(await fs.readFile(new URL('../data/catalog.json',import.meta.url),'utf8'));
  const rules=JSON.parse(await fs.readFile(new URL('../config/planavimo-taisykles.json',import.meta.url),'utf8'));
  const obs=JSON.parse(await fs.readFile(new URL('../data/price-observations.json',import.meta.url),'utf8'));
