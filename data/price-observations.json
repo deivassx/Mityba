@@ -1,28 +1,26 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18T01:23:55.367Z",
+  "updatedAt": "2026-12-19T01:10:48.347Z",
   "offers": [
     {
       "url": "https://sesuoleliuukis.lt/produktas/eriuko-kumpis-be-kaulo/",
       "name": "Šešuolėlių ūkio ėriuko kumpis be kaulo",
       "priceEur": 31,
       "unit": "kg",
-      "observedAt": "2026-12-18T01:23:55.367Z",
+      "observedAt": "2026-12-19T01:10:48.347Z",
       "method": "Produkto puslapio EUR/kg",
       "availabilityVerified": false,
       "note": "Viešai matyta prekės kaina; tikrą galutinę sumą, atsargas ir pristatymą reikia patikrinti."
     },
     {
       "url": "https://baltuoniu.kalakutai.lt/product/kalakutu-krutineliu-file-1kg/",
-      "name": "Kalakutų krūtinėlių filė 1 kg",
-      "priceEur": 13.5,
+      "name": "Kalakutų krūtinėlių file, 1 kg",
+      "priceEur": 15,
       "unit": "kg",
-      "observedAt": "2026-11-06T09:30:00Z",
-      "method": "Oficialaus produkto puslapio akcijinės kainos peržiūra",
-      "offerValidUntil": "2026-11-06",
-      "regularPriceEur": 15,
+      "observedAt": "2026-12-19T01:10:48.347Z",
+      "method": "schema.org Product/Offer",
       "availabilityVerified": false,
-      "note": "13,50 €/kg akcija nurodyta iki 2026-11-06, ateities savaitėms naudok tik įprastos 15 €/kg kainos orientyrą, kol nepatikrinta nauja kaina."
+      "note": "Viešai matyta prekės kaina; tikrą galutinę sumą, atsargas ir pristatymą reikia patikrinti."
     }
   ]
 }
