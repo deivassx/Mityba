@@ -1,29 +1,29 @@
 [
   {
-    "weekStart": "2026-12-21",
-    "weekEnd": "2026-12-27",
-    "generatedAt": "2026-11-06T08:01:35.644Z",
+    "weekStart": "2027-01-04",
+    "weekEnd": "2027-01-10",
+    "generatedAt": "2026-12-28T02:00:44.136Z",
     "isExample": false,
     "isPlanningSeries": true,
     "recipes": [
-      "Ėriena su burokėliais ir pievagrybiais",
-      "Pomidorinis šamas su feta",
-      "Kiaulienos išpjova su sūriu ir pomidorais",
-      "Menkė su sūrio plutele ir pievagrybiais"
+      "Kalakutiena su paprika, morkomis ir jogurtu",
+      "Šamas su burokėliais ir grybais",
+      "Ėrienos šašlykas su batatais",
+      "Lėtai kepta jautienos mentė su daržovėmis"
     ],
     "photo": "https://gimmedelicious.com/wp-content/uploads/2020/02/Healthy-Sheet-Pan-Chicken-Sweet-Potato-and-Broccoli-20.jpg"
   },
   {
-    "weekStart": "2026-12-14",
-    "weekEnd": "2026-12-20",
-    "generatedAt": "2026-11-06T08:01:35.644Z",
+    "weekStart": "2026-12-28",
+    "weekEnd": "2027-01-03",
+    "generatedAt": "2026-12-28T02:00:44.136Z",
     "isExample": false,
     "isPlanningSeries": true,
     "recipes": [
-      "Kalakutiena su batatais, paprika ir svogūnais",
-      "Šamas su kopūstais ir raugintomis daržovėmis",
-      "Vištiena su burokėliais ir batatais",
-      "Lašiša su burokėliais ir pievagrybiais"
+      "Kalakutiena su pomidorais ir kietuoju sūriu",
+      "Šamas su burokėliais ir sūriu",
+      "Ėriena su burokėliais ir pievagrybiais",
+      "Sūriu įdaryti jautienos kotletai"
     ],
     "photo": "https://gimmedelicious.com/wp-content/uploads/2020/02/Healthy-Sheet-Pan-Chicken-Sweet-Potato-and-Broccoli-20.jpg"
   }
