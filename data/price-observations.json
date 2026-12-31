@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T14:22:09.757Z",
+  "updatedAt": "2026-12-31T02:26:35.851Z",
   "offers": [
     {
       "url": "https://sesuoleliuukis.lt/produktas/eriuko-kumpis-be-kaulo/",
       "name": "Šešuolėlių ūkio ėriuko kumpis be kaulo",
       "priceEur": 31,
       "unit": "kg",
-      "observedAt": "2026-12-30T14:22:09.757Z",
+      "observedAt": "2026-12-31T02:26:35.851Z",
       "method": "Produkto puslapio EUR/kg",
       "availabilityVerified": false,
       "note": "Viešai matyta prekės kaina; tikrą galutinę sumą, atsargas ir pristatymą reikia patikrinti."
@@ -17,7 +17,7 @@
       "name": "Kalakutų krūtinėlių file, 1 kg",
       "priceEur": 15,
       "unit": "kg",
-      "observedAt": "2026-12-30T14:22:09.757Z",
+      "observedAt": "2026-12-31T02:26:35.851Z",
       "method": "schema.org Product/Offer",
       "availabilityVerified": false,
       "note": "Viešai matyta prekės kaina; tikrą galutinę sumą, atsargas ir pristatymą reikia patikrinti."
